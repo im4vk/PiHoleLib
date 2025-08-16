@@ -1,0 +1,36 @@
+warning: fields `blocklist_manager` and `stats_collector` are never read
+  --> src/lib.rs:33:5
+   |
+29 | pub struct PiHole {
+   |            ------ fields in this struct
+...
+33 |     blocklist_manager: Arc<RwLock<BlocklistManager>>,
+   |     ^^^^^^^^^^^^^^^^^
+34 |     stats_collector: Arc<RwLock<StatsCollector>>,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: field `gravity_updater` is never read
+  --> src/web.rs:33:5
+   |
+29 | pub struct AppState {
+   |            -------- field in this struct
+...
+33 |     gravity_updater: Arc<GravityUpdater>,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `AppState` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: `zzpi_holelib` (lib) generated 2 warnings
+   Compiling zzpi_holelib v0.1.0 (/zzpiHolelib)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.92s
+     Running `target/debug/examples/test_server`
+🚀 Starting Pi-hole Test Server
+📋 Test Configuration:
+   DNS: 127.0.0.1:15353
+   Web: 127.0.0.1:18080
+✅ Pi-hole server created successfully
+🌐 Test the server:
+   Web: http://127.0.0.1:18080/admin/api.php?summaryRaw
+   DNS: dig @127.0.0.1 -p 15353 example.com

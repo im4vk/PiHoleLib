@@ -1,0 +1,97 @@
+warning: fields `blocklist_manager` and `stats_collector` are never read
+  --> src/lib.rs:33:5
+   |
+29 | pub struct PiHole {
+   |            ------ fields in this struct
+...
+33 |     blocklist_manager: Arc<RwLock<BlocklistManager>>,
+   |     ^^^^^^^^^^^^^^^^^
+34 |     stats_collector: Arc<RwLock<StatsCollector>>,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: field `gravity_updater` is never read
+  --> src/web.rs:33:5
+   |
+29 | pub struct AppState {
+   |            -------- field in this struct
+...
+33 |     gravity_updater: Arc<GravityUpdater>,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `AppState` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: `zzpi_holelib` (lib) generated 2 warnings
+   Compiling zzpi_holelib v0.1.0 (/zzpiHolelib)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.38s
+     Running `target/debug/examples/advanced_pihole`
+🚀 Starting Advanced Pi-hole Server with Improvements
+📋 Enhanced Configuration:
+   DNS: 127.0.0.1:5353 with 4 upstream servers
+   Web: 127.0.0.1:8080
+   Cache: 50000 entries, 600 second TTL
+   Rate limit: 500 queries/minute per client
+   Data: ./advanced-pihole-data
+
+🔄 DNS Cache Demonstration:
+   • Cache capacity: 1000 entries
+   • Default TTL: 300 seconds
+   • Automatic expiration and LRU eviction
+   • Current entries: 0/1000
+
+🔒 Security Features Demonstration:
+   • Rate limiting: 100 queries/minute per client
+   • Input validation for domain names
+   • Suspicious domain pattern detection
+   • Security event logging
+   • Currently tracking 0 clients
+
+📊 Real-time Metrics Demonstration:
+   • Total queries: 2
+   • Blocked queries: 1
+   • Block percentage: 50.0%
+   • Average response time: 48ms
+   • Cache hit rate: 100.0%
+   • Unique clients: 1
+
+🕳️  Creating Pi-hole instance...
+[2m2025-08-12T06:19:22.551615Z[0m [32m INFO[0m [2mzzpi_holelib[0m[2m:[0m Initializing Pi-hole server...
+[2m2025-08-12T06:19:22.551657Z[0m [32m INFO[0m [2mzzpi_holelib::blocklist[0m[2m:[0m Initializing blocklist manager...
+[2m2025-08-12T06:19:22.551720Z[0m [32m INFO[0m [2mzzpi_holelib::blocklist[0m[2m:[0m Blocklist manager initialized
+[2m2025-08-12T06:19:22.551727Z[0m [32m INFO[0m [2mzzpi_holelib::stats[0m[2m:[0m Initializing statistics collector...
+[2m2025-08-12T06:19:22.551747Z[0m [32m INFO[0m [2mzzpi_holelib::stats[0m[2m:[0m Statistics collector initialized
+[2m2025-08-12T06:19:22.551766Z[0m [32m INFO[0m [2mzzpi_holelib::gravity[0m[2m:[0m Initializing gravity updater...
+[2m2025-08-12T06:19:22.558337Z[0m [32m INFO[0m [2mzzpi_holelib::gravity[0m[2m:[0m Gravity updater initialized
+[2m2025-08-12T06:19:22.558397Z[0m [32m INFO[0m [2mzzpi_holelib::dns[0m[2m:[0m Initializing DNS server...
+[2m2025-08-12T06:19:22.558407Z[0m [32m INFO[0m [2mzzpi_holelib::dns[0m[2m:[0m DNS server initialized
+[2m2025-08-12T06:19:22.558425Z[0m [32m INFO[0m [2mzzpi_holelib::web[0m[2m:[0m Initializing web server...
+[2m2025-08-12T06:19:22.558431Z[0m [32m INFO[0m [2mzzpi_holelib::web[0m[2m:[0m Web server initialized
+[2m2025-08-12T06:19:22.558437Z[0m [32m INFO[0m [2mzzpi_holelib[0m[2m:[0m Pi-hole server initialized successfully
+✅ Pi-hole server created with enhanced features:
+   • Real DNS packet parsing
+   • Upstream DNS resolution with fallback
+   • Database-backed statistics
+   • DNS response caching
+   • Rate limiting & security
+   • Real-time metrics
+
+🌐 Endpoints available:
+   • http://127.0.0.1:8080/admin/api.php?summaryRaw
+   • http://127.0.0.1:8080/api/stats/summary
+   • http://127.0.0.1:8080/api/metrics
+
+🧪 Test DNS queries:
+   dig @127.0.0.1 -p 5353 example.com
+   nslookup example.com 127.0.0.1:5353
+
+🚀 Starting enhanced Pi-hole server...
+[2m2025-08-12T06:19:22.558484Z[0m [32m INFO[0m [2mzzpi_holelib[0m[2m:[0m Starting Pi-hole server...
+[2m2025-08-12T06:19:22.558523Z[0m [32m INFO[0m [2mzzpi_holelib[0m[2m:[0m Pi-hole server started successfully
+[2m2025-08-12T06:19:22.558548Z[0m [32m INFO[0m [2mzzpi_holelib[0m[2m:[0m DNS server listening on 127.0.0.1:5353
+[2m2025-08-12T06:19:22.558546Z[0m [32m INFO[0m [2mzzpi_holelib::dns[0m[2m:[0m Starting DNS server on 127.0.0.1:5353
+[2m2025-08-12T06:19:22.558553Z[0m [32m INFO[0m [2mzzpi_holelib[0m[2m:[0m Web interface available at http://127.0.0.1:8080
+[2m2025-08-12T06:19:22.558553Z[0m [32m INFO[0m [2mzzpi_holelib::web[0m[2m:[0m Starting web server on 127.0.0.1:8080
+[2m2025-08-12T06:19:22.558570Z[0m [32m INFO[0m [2mzzpi_holelib::gravity[0m[2m:[0m Starting periodic gravity updates
+[2m2025-08-12T06:19:22.558634Z[0m [31mERROR[0m [2mzzpi_holelib[0m[2m:[0m DNS server error: IO error: Address already in use (os error 48)
+[2m2025-08-12T06:19:22.558917Z[0m [32m INFO[0m [2mzzpi_holelib::web[0m[2m:[0m Web server listening on 127.0.0.1:8080
